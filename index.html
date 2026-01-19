@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Posada Don Pedro | Gualeguaychú, Entre Ríos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Variables CSS para manejar los colores de la marca basados en el logo */
+        :root {
+            --color-primary: #a65f37; /* Color marrón/cobre principal del logo */
+            --color-secondary: #8d4e2f; /* Tono más oscuro para contrastes */
+            --color-bg-light: #f4f0ed; /* Fondo crema muy suave */
+            --color-text-dark: #333333;
+            --color-text-light: #ffffff;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif; /* Fuente legible para el cuerpo */
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ffffff 0%, var(--color-bg-light) 100%);
+            color: var(--color-text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif; /* Fuente moderna para títulos */
+            font-weight: 600;
+        }
+
+        header {
+            background: white;
+            text-align: center;
+            padding: 20px 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .brand-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .main-logo {
+            max-width: 180px; /* Ajuste del tamaño del logo real */
+            height: auto;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1em;
+            margin: 5px 0 0;
+            color: var(--color-secondary);
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        /* Hero Section con Video */
+        .hero {
+            position: relative;
+            height: 85vh; /* Altura un poco menor para pantallas modernas */
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #222; /* Fondo de carga mientras aparece el video */
+        }
+
+        .hero video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: 0;
+            transform: translateX(-50%) translateY(-50%) scale(1); /* Centrado y ligero zoom */
+            filter: brightness(0.7) blur(5px); /* Oscurecer video para que el texto resalte y agregar blur */
+            transition: filter 1s ease;
+        }
+
+        .hero .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Gradiente sutil sobre el video usando los colores de marca */
+            background: linear-gradient(rgba(141, 78, 47, 0.3), rgba(0, 0, 0, 0.5));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 9999;
+}
+
+        .whatsapp-float img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s ease;
+}
+
+        .whatsapp-float img:hover {
+            transform: scale(1.1);
+}
+        .hero h2 {
+            color: var(--color-text-light);
+            font-size: 3.8em;
+            font-weight: 700;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+            margin: 0;
+            animation: fadeInDown 1.5s ease;
+            letter-spacing: -1px;
+        }
+
+        .hero p.subtitle {
+            color: #f0f0f0;
+            font-size: 1.6em;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+            margin-top: 15px;
+            font-weight: 400;
+             animation: fadeInUp 1.5s ease;
+        }
+
+        /* Animaciones de entrada */
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+
+        .section-container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .text-content h2 {
+            color: var(--color-secondary);
+            font-size: 2.8em;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        /* Pequeña línea decorativa debajo del título */
+        .text-content h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--color-primary);
+            margin-top: 15px;
+        }
+
+        .text-content p {
+            font-size: 1.15em;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-template-rows: repeat(2, 250px);
+            gap: 15px;
+        }
+
+        .gallery-item {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: transform 0.4s ease, filter 0.4s ease;
+            filter: brightness(0.9);
+        }
+        
+        /* Layout interesante para la galería */
+        .item-1 { grid-column: span 7; }
+        .item-2 { grid-column: span 5; }
+        .item-3 { grid-column: span 12; grid-row: span 1; height: 300px;}
+
+
+        .gallery-item:hover {
+            transform: scale(1.03);
+            filter: brightness(1.05);
+            z-index: 2;
+        }
+
+
+        .map-section {
+            background: var(--color-secondary);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(141, 78, 47, 0.2);
+            margin-bottom: 60px;
+        }
+
+        .map-section h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .map-container {
+             position: relative;
+             padding-bottom: 45%; /* Ratio para el mapa */
+             height: 0;
+             overflow: hidden;
+             max-width: 100%;
+             border-radius: 10px;
+             box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .map-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        footer {
+            background: #3a261b; /* Marrón muy oscuro para el footer */
+            color: rgba(255,255,255,0.7);
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.9em;
+        }
+        
+        footer strong {
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .intro-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .hero h2 { font-size: 2.8em; }
+            .hero p.subtitle { font-size: 1.3em; }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+            }
+             .item-1, .item-2, .item-3 { grid-column: span 1; height: 250px; }
+             .map-container { padding-bottom: 70%; }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                height: 70vh;
+            }
+            .hero h2 {
+                font-size: 2.2em;
+            }
+            .hero p.subtitle {
+                font-size: 1.1em;
+            }
+            .section-container {
+                margin: 40px auto;
+                padding: 0 15px;
+            }
+            .text-content h2 {
+                font-size: 2.2em;
+            }
+            .text-content p {
+                font-size: 1em;
+            }
+            .map-section h2 {
+                font-size: 2em;
+            }
+            .map-section p {
+                font-size: 1em;
+            }
+            .map-container {
+                padding-bottom: 80%;
+            }
+            header {
+                padding: 15px 15px;
+            }
+            .main-logo {
+                max-width: 150px;
+            }
+            header p {
+                font-size: 1em;
+            }
+            footer {
+                padding: 30px 15px;
+                font-size: 0.85em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                height: 60vh;
+            }
+            .hero h2 {
+                font-size: 1.8em;
+            }
+            .hero p.subtitle {
+                font-size: 1em;
+            }
+            .section-container {
+                margin: 30px auto;
+                padding: 0 10px;
+            }
+            .text-content h2 {
+                font-size: 1.8em;
+            }
+            .text-content p {
+                font-size: 0.95em;
+            }
+            .gallery-item {
+                height: 200px;
+            }
+            .map-section h2 {
+                font-size: 1.8em;
+            }
+            .map-section p {
+                font-size: 0.95em;
+            }
+            .map-container {
+                padding-bottom: 90%;
+            }
+            header {
+                padding: 10px 10px;
+            }
+            .main-logo {
+                max-width: 120px;
+            }
+            header p {
+                font-size: 0.9em;
+            }
+            footer {
+                padding: 20px 10px;
+                font-size: 0.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="brand-container">
+            <img src="FOTO PERFIL POSADA.png" alt="Logo Posada Don Pedro" class="main-logo">
+            <p>Gualeguaychú, Entre Ríos</p>
+        </div>
+    </header>
+
+    <section class="hero">
+        <video autoplay muted loop playsinline poster="image_3.png">
+            <source src="WhatsApp Video 2026-01-16 at 21.24.01.mp4" type="video/mp4"> 
+            Tu navegador no soporta videos HTML5.
+        </video>
+        <div class="overlay">
+            <h2>Tu lugar en Gualeguaychú</h2>
+            <p class="subtitle">Relax exclusivo a un paso del carnaval</p>
+        </div>
+    </section>
+
+    <div class="section-container">
+        <section class="intro-grid">
+            <div class="text-content">
+                <h2>Descubrí Posada Don Pedro</h2>
+                <p>Vení a disfrutar de una experiencia diferente en el corazón de Gualeguaychú.</p>
+                <p>Ubicados estratégicamente a solo 100 metros del Corsódromo, te ofrecemos el equilibrio perfecto: viví la emoción del carnaval y luego relajate en la tranquilidad absoluta de nuestras instalaciones, disfrutando de la pileta y nuestros espacios al aire libre. Sentite como en casa, y alejate de las preocupaciones.</p>
+            </div>
+            <div class="gallery-grid">
+                <img src="piletailuminada.webp" alt="Vista nocturna de la pileta iluminada" class="gallery-item item-1">
+                <img src="prediodedia.webp" alt="Área de estacionamiento y acceso" class="gallery-item item-2">
+                <img src="mesa deck.webp" alt="Quincho y área de descanso nocturna" class="gallery-item item-3">
+            </div>
+        </section>
+    </div>
+
+    <div class="section-container">
+        <section class="map-section">
+            <h2>Ubicación Privilegiada</h2>
+            <p style="color: rgba(255,255,255,0.9); margin-bottom: 30px;">Estamos a metros del Corsódromo. La mejor ubicación para disfrutar Gualeguaychú.</p>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d3639.679756169298!2d-58.517678037975486!3d-33.021280092005526!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e1!3m2!1ses-419!2sar!4v1768860523906!5m2!1ses-419!2sar" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </section>
+    </div>
+
+
+
+    <footer>
+        <p>© 2024 <strong>Posada Don Pedro</strong>. Todos los derechos reservados.</p>
+        <p>Gualeguaychú, Entre Ríos, Argentina | Contacto: posadadonpedro@gmail.com</p>
+    </footer>
+        <a href="https://api.whatsapp.com/send/?phone=5493446618673&text=Hola%20quisiera%20saber%20si%20hay%20disponibilidad%20de%20la%20Posada%20Don%20Pedro"
+   class="whatsapp-float"
+   target="_blank"
+   aria-label="WhatsApp">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+       alt="WhatsApp"
+       width="55">
+    </a>
+</body>
+</html>
